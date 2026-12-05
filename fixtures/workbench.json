@@ -1,0 +1,55 @@
+{
+  "policy_revision": "synthetic",
+  "cases": [
+    {
+      "id": "replay",
+      "expected": "deny",
+      "input": {
+        "grant": {
+          "subject": "agent",
+          "audience": "tools",
+          "resource": "repo",
+          "actions": [
+            "read"
+          ],
+          "expires_at": 200
+        },
+        "request": {
+          "subject": "agent",
+          "audience": "tools",
+          "resource": "repo",
+          "action": "read",
+          "nonce": "n"
+        },
+        "now": 100,
+        "seen_nonces": [
+          "n"
+        ]
+      }
+    },
+    {
+      "id": "allowed-scope",
+      "expected": "scope_matches",
+      "input": {
+        "grant": {
+          "subject": "agent",
+          "audience": "tools",
+          "resource": "repo",
+          "actions": [
+            "read"
+          ],
+          "expires_at": 200
+        },
+        "request": {
+          "subject": "agent",
+          "audience": "tools",
+          "resource": "repo",
+          "action": "read",
+          "nonce": "fresh"
+        },
+        "now": 100,
+        "seen_nonces": []
+      }
+    }
+  ]
+}
