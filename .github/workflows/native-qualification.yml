@@ -1,0 +1,62 @@
+name: Independent OPA policy regression
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/native-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download versioned OPA
+        run: |
+          curl -fsSL --retry 2 https://github.com/open-policy-agent/opa/releases/download/v1.9.0/opa_linux_amd64_static -o /tmp/opa
+          sha256sum /tmp/opa > upstream-download.sha256
+          chmod 755 /tmp/opa
+          /tmp/opa version > native-receipt.txt
+      - name: Evaluate fixture policies independently with OPA
+        run: |
+          cat > /tmp/scope.rego <<'EOF'
+          package specialist
+          import rego.v1
+          default allow := false
+          allow if {
+            input.grant.subject == input.request.subject
+            input.grant.audience == input.request.audience
+            input.grant.resource == input.request.resource
+            input.request.action in input.grant.actions
+            input.now < input.grant.expires_at
+            not input.request.nonce in input.seen_nonces
+          }
+          EOF
+          python - <<'PY'
+          import json,subprocess,pathlib
+          from engine import analyze
+          d=json.loads(pathlib.Path("fixtures/workbench.json").read_text())
+          outcomes=[]
+          for c in d["cases"]:
+              raw=json.dumps(c["input"]).encode()
+              p=subprocess.check_output(["/tmp/opa","eval","--format","json","--data","/tmp/scope.rego","--stdin-input","data.specialist.allow"],input=raw)
+              actual=json.loads(p)["result"][0]["expressions"][0]["value"]
+              expected=c["expected"]=="scope_matches"
+              assert actual==expected and actual==(analyze(c["input"])["policy_candidate"]=="scope_matches")
+              outcomes.append({"case":c["id"],"opa_scope_matches":actual})
+          pathlib.Path("native-receipt.json").write_text(json.dumps({"mode":"independent policy implementation, local claims only","results":outcomes,"production_authorized":False},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-qualification-receipt
+          path: |
+            native-receipt.*
+            upstream-download.sha256
+            upstream-image.json
