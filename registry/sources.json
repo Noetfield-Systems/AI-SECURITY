@@ -1,0 +1,53 @@
+{
+  "schema": "specialist.source-registry.v1",
+  "stream": "AI-SECURITY",
+  "as_of": "2026-12-05",
+  "sources": [
+    {
+      "name": "MCP authorization",
+      "url": "https://modelcontextprotocol.io/specification/",
+      "kind": "protocol reference",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "OWASP GenAI",
+      "url": "https://genai.owasp.org/",
+      "kind": "threat guidance",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Open Policy Agent",
+      "url": "https://github.com/open-policy-agent/opa",
+      "kind": "reuse candidate",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "SPIFFE",
+      "url": "https://spiffe.io/",
+      "kind": "workload identity",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "NIST AI RMF",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "kind": "guidance",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    }
+  ],
+  "commercial": {
+    "status": "unqualified",
+    "buyer": "AI platform engineering and security teams",
+    "offer_hypothesis": "Scoped agent authorization and signed-evidence assessment",
+    "collected_usd": null
+  }
+}

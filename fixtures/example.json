@@ -1,0 +1,20 @@
+{
+  "grant": {
+    "subject": "agent-a",
+    "audience": "tools",
+    "actions": [
+      "read"
+    ],
+    "resource": "project-a",
+    "expires_at": 200
+  },
+  "request": {
+    "subject": "agent-a",
+    "audience": "tools",
+    "action": "read",
+    "resource": "project-a",
+    "nonce": "n1"
+  },
+  "now": 100,
+  "seen_nonces": []
+}

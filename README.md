@@ -1,5 +1,11 @@
 # AI Security
 
-Agent authorization, signed evidence and AI infrastructure security.
+Agent authorization. Workload identity. Signed evidence. Independent research and engineering.
 
-Public specialist engineering repository. Initial development; no commercial, security certification or research breakthrough claimed.
+```sh
+python -m unittest discover -s tests -v
+python engine.py fixtures/example.json
+python -m http.server 8000 --directory public
+```
+
+Initial deterministic policy evaluator; not an authentication service. See [foundation](docs/FOUNDATION.md), [whitepaper](docs/WHITEPAPER.md), [execution](docs/EXECUTION.md) and [source registry](registry/sources.json). No new runtime or security certification is claimed.
