@@ -1,0 +1,14 @@
+{
+  "schema": "specialist.evidence.v2",
+  "as_of": "2026-12-05",
+  "native": {
+    "title": "Independent Open Policy Agent qualification",
+    "scope": "Compared local scope and replay cases with OPA 1.9.0; no production identity or execution authorization claimed.",
+    "source_sha": "5aec4e52cb18946006b2cd15fe73b10a97c029ff",
+    "run_id": "47510870554",
+    "run_url": "https://github.com/Noetfield-Systems/AI-SECURITY/actions/runs/47510870554",
+    "conclusion": "success",
+    "production_qualified": false
+  },
+  "limitations": "Bounded local qualification; competitor parity, public deployment, customer acceptance and revenue not established."
+}
