@@ -1,0 +1,40 @@
+{
+  "schema": "specialist.benchmark.v2",
+  "as_of": "2026-12-05",
+  "references": [
+    {
+      "name": "OWASP agent security",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+      "capability": "Adversarial regression and independent authorization",
+      "measured_parity": null
+    },
+    {
+      "name": "MCP",
+      "url": "https://modelcontextprotocol.io/specification/",
+      "capability": "Protocol authorization boundaries",
+      "measured_parity": null
+    },
+    {
+      "name": "OPA",
+      "url": "https://github.com/open-policy-agent/opa",
+      "capability": "Policy evaluation",
+      "measured_parity": null
+    },
+    {
+      "name": "SPIFFE",
+      "url": "https://spiffe.io/",
+      "capability": "Workload identity",
+      "measured_parity": null
+    },
+    {
+      "name": "OWASP DevSecOps",
+      "url": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security/",
+      "capability": "Scope, identity and audit",
+      "measured_parity": null
+    }
+  ],
+  "acceptance_metrics": "Unauthorized candidate allow, false denial, missing scenarios, exact policy revision, expiry/audience/replay coverage, concurrent replay and actual independently read-back effects.",
+  "icp": "Agent platform security or engineering leads with actual tool authorization backlog; AI infrastructure vendors and security integrators. Target a bounded integration, not another governance dashboard.",
+  "offer_hypothesis": "Scoped tool authorization and replay-control engineering assessment, proposed US$3,500; remediation by agreed scope. Reuse existing AEGIS/Clinic delivery only under authorized boundaries.",
+  "upstream_acceptance": "not_run"
+}
