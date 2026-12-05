@@ -1,0 +1,41 @@
+{
+  "schema": "specialist.opportunity-registry.v1",
+  "stream": "AI-SECURITY",
+  "as_of": "2026-12-05",
+  "records": [
+    {
+      "id": "mcp-spec",
+      "name": "MCP specification",
+      "source_url": "https://modelcontextprotocol.io/specification/",
+      "type": "technical_contribution",
+      "status": "scope_recheck",
+      "next_action": "Identify exact authorization or interoperability test gap",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "owasp",
+      "name": "OWASP GenAI",
+      "source_url": "https://genai.owasp.org/",
+      "type": "community",
+      "status": "research_reference",
+      "next_action": "Identify reproducible agent security controls",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    },
+    {
+      "id": "nist-ai",
+      "name": "NIST AI RMF",
+      "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "type": "market_driver",
+      "status": "guidance_not_buyer",
+      "next_action": "Map concrete security integration demand",
+      "verified_award": null,
+      "received_amount": null,
+      "submission_status": "not_submitted"
+    }
+  ],
+  "notes": "Dated research records, not independently refreshed job/award availability; no inferred customer, revenue or grant award."
+}
